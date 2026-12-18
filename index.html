@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Tools World - Free AI Tools</title>
+<title>AI Tools World - Herramientas gratuitas de IA</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#0c1020;color:white}
@@ -33,7 +33,7 @@ footer{text-align:center;padding:35px;color:#9ba5bd}
 
 <header>
 <div class="logo">✦ AI TOOLS WORLD</div>
-<nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
+<nav><a href="#tools">Herramientas</a><a href="#about">Acerca de</a></nav>
 </header>
 
 <section class="hero">
@@ -44,62 +44,62 @@ footer{text-align:center;padding:35px;color:#9ba5bd}
 
 <main class="grid" id="tools">
 
-<div class="card" data-name="business name">
+<div class="card" data-name="generador de nombres para negocios">
 <h2>💡 Generador de nombres para negocios</h2>
-<p>Find creative names for your business.</p>
-<input id="business" placeholder="Enter your business topic">
-<button onclick="businessNames()">Generate names</button>
+<p>Crea nombres originales para tu negocio.</p>
+<input id="business" placeholder="Describe tu negocio">
+<button onclick="businessNames()">Generar nombres</button>
 <div class="result" id="businessResult" aria-live="polite"></div>
 </div>
 
-<div class="card" data-name="social media post">
-<h2>📱 Social Media Post Creator</h2>
-<p>Create ideas for social media posts.</p>
-<input id="topic" placeholder="Enter your topic">
-<button onclick="socialPost()">Create post</button>
+<div class="card" data-name="publicaciones redes sociales">
+<h2>📱 Creador de publicaciones para redes sociales</h2>
+<p>Crea publicaciones atractivas para tus redes sociales.</p>
+<input id="topic" placeholder="Escribe el tema de tu publicación">
+<button onclick="socialPost()">Crear publicación</button>
 <div class="result" id="socialResult" aria-live="polite"></div>
 </div>
 
-<div class="card" data-name="product description">
-<h2>🛍️ Product Description</h2>
-<p>Write a description for your product.</p>
-<input id="product" placeholder="Product name">
-<button onclick="productDescription()">Generate</button>
+<div class="card" data-name="descripciones productos">
+<h2>🛍️ Descripción de productos</h2>
+<p>Crea descripciones atractivas para tus productos.</p>
+<input id="product" placeholder="Nombre del producto">
+<button onclick="productDescription()">Generar descripción</button>
 <div class="result" id="productResult" aria-live="polite"></div>
 </div>
 
-<div class="card" data-name="youtube script">
-<h2>🎬 YouTube Script Ideas</h2>
-<p>Generate a simple video script outline.</p>
-<input id="video" placeholder="Video topic">
-<button onclick="videoScript()">Generate script</button>
+<div class="card" data-name="guiones youtube">
+<h2>🎬 Guiones para YouTube</h2>
+<p>Crea guiones originales para tus videos.</p>
+<input id="video" placeholder="Tema del video">
+<button onclick="videoScript()">Crear guion</button>
 <div class="result" id="videoResult" aria-live="polite"></div>
 </div>
 
-<div class="card" data-name="image prompt">
-<h2>🎨 Image Prompt Generator</h2>
-<p>Create prompts for AI image generators.</p>
-<input id="image" placeholder="Describe your image idea">
-<button onclick="imagePrompt()">Create prompt</button>
+<div class="card" data-name="prompts imágenes">
+<h2>🎨 Generador de instrucciones para imágenes</h2>
+<p>Crea descripciones para generar imágenes con inteligencia artificial.</p>
+<input id="image" placeholder="Describe la imagen que quieres crear">
+<button onclick="imagePrompt()">Crear descripción</button>
 <div class="result" id="imageResult" aria-live="polite"></div>
 </div>
 
-<div class="card" data-name="business ideas">
-<h2>🚀 Business Ideas</h2>
-<p>Discover ideas for online businesses.</p>
-<input id="idea" placeholder="Your interests">
-<button onclick="businessIdeas()">Generate ideas</button>
+<div class="card" data-name="ideas negocios">
+<h2>🚀 Ideas de negocios</h2>
+<p>Descubre ideas para crear negocios digitales.</p>
+<input id="idea" placeholder="Escribe tus intereses">
+<button onclick="businessIdeas()">Generar ideas</button>
 <div class="result" id="ideaResult" aria-live="polite"></div>
 </div>
 
 </main>
 
 <section id="about" style="text-align:center;padding:25px">
-<h2>About AI Tools World</h2>
-<p>Simple online tools designed to help everyone create and grow.</p>
+<h2>Acerca de AI Tools World</h2>
+<p>Herramientas sencillas para ayudarte a crear, escribir y desarrollar tus ideas.</p>
 </section>
 
-<footer>© 2026 AI Tools World. All rights reserved.</footer>
+<footer>© 2026 AI Tools World. Todos los derechos reservados.</footer>
 
 <script>
 async function generateWithAI(prompt, resultId, button) {
@@ -166,6 +166,14 @@ function socialPost() {
   );
 }
 
+function productDescription() {
+  runTool(
+    "product", "productResult",
+    "Responde exclusivamente en español natural y profesional. Escribe una descripción comercial atractiva de máximo 120 palabras para el producto indicado. Destaca sus beneficios sin inventar características, materiales, precios ni especificaciones. Utiliza un lenguaje claro y persuasivo. Producto: ",
+    event.currentTarget
+  );
+}
+
 function videoScript() {
   runTool(
     "video", "videoResult",
@@ -173,7 +181,6 @@ function videoScript() {
     event.currentTarget
   );
 }
-
 
 function imagePrompt() {
   runTool(
