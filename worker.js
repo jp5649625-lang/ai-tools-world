@@ -16,12 +16,14 @@ function extractText(result) {
 
   if (!result || typeof result !== "object") return "";
 
+  const message = result.choices?.[0]?.message;
+
   const candidates = [
     result.response,
     result.output_text,
     result.text,
     result.content,
-    result.choices?.[0]?.message?.content,
+    message?.content,
     result.choices?.[0]?.text,
     result.result?.response
   ];
@@ -32,12 +34,12 @@ function extractText(result) {
     }
 
     if (Array.isArray(item)) {
-      const text = item.map(part => {
+      const combined = item.map(part => {
         if (typeof part === "string") return part;
         return part?.text || part?.content || "";
       }).join("\n").trim();
 
-      if (text) return text;
+      if (combined) return combined;
     }
 
     if (item && typeof item === "object" && item.text) {
@@ -58,25 +60,28 @@ async function generate(prompt, env) {
       messages: [
         {
           role: "system",
-          content: "Eres un asistente creativo de AI Tools World. Responde en español con contenido original, claro y útil."
+          content: "Eres un asistente creativo de AI Tools World. Responde en español con contenido original, claro y útil. No devuelvas respuestas vacías."
         },
         {
           role: "user",
           content: prompt
         }
       ],
-      max_tokens: 700
+      max_tokens: 700,
+      chat_template_kwargs: {
+        enable_thinking: false
+      }
     });
 
-    const answer = extractText(result);
+    console.log("Respuesta recibida:", JSON.stringify(result).slice(0, 3000));
 
-    console.log("Respuesta recibida:", JSON.stringify(result).slice(0, 2000));
+    const answer = extractText(result);
 
     if (!answer) {
       return json({
         error: "La IA no devolvió texto reconocible.",
         receivedKeys: Object.keys(result || {}),
-        responsePreview: JSON.stringify(result).slice(0, 1500)
+        responsePreview: JSON.stringify(result).slice(0, 2000)
       }, 502);
     }
 
