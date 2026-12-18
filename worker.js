@@ -11,122 +11,47 @@ function json(data, status = 200) {
   });
 }
 
-// Extrae texto de diferentes formatos de respuesta
-function getText(value) {
-  if (typeof value === "string") {
-    return value.trim();
-  }
+function extractText(result) {
+  if (typeof result === "string") return result.trim();
 
-  if (Array.isArray(value)) {
-    return value
-      .map(item => getText(item))
-      .filter(Boolean)
-      .join("\n")
-      .trim();
-  }
+  if (!result || typeof result !== "object") return "";
 
-  if (value && typeof value === "object") {
-    if (typeof value.text === "string") {
-      return value.text.trim();
-    }
-
-    if (typeof value.content === "string") {
-      return value.content.trim();
-    }
-
-    if (Array.isArray(value.content)) {
-      return getText(value.content);
-    }
-  }
-
-  return "";
-}
-
-function extractAnswer(result) {
   const candidates = [
-    result?.response,
-    result?.choices?.[0]?.message?.content,
-    result?.choices?.[0]?.text,
-    result?.output_text,
-    result?.text,
-    result?.result?.response,
-    result?.result?.choices?.[0]?.message?.content,
-    result?.content
+    result.response,
+    result.output_text,
+    result.text,
+    result.content,
+    result.choices?.[0]?.message?.content,
+    result.choices?.[0]?.text,
+    result.result?.response
   ];
 
-  for (const candidate of candidates) {
-    const answer = getText(candidate);
+  for (const item of candidates) {
+    if (typeof item === "string" && item.trim()) {
+      return item.trim();
+    }
 
-    if (answer) {
-      return answer;
+    if (Array.isArray(item)) {
+      const text = item.map(part => {
+        if (typeof part === "string") return part;
+        return part?.text || part?.content || "";
+      }).join("\n").trim();
+
+      if (text) return text;
+    }
+
+    if (item && typeof item === "object" && item.text) {
+      return String(item.text).trim();
     }
   }
 
   return "";
-}
-
-async function generate(prompt, env) {
-  if (!env.AI) {
-    return json({
-      error: "El binding AI no está conectado."
-    }, 503);
-  }
-
-  try {
-    const result = await env.AI.run(MODEL, {
-      messages: [
-        {
-          role: "system",
-          content:
-            "Eres el asistente creativo de AI Tools World. " +
-            "Responde en español cuando el usuario escriba en español. " +
-            "Genera respuestas originales, claras y útiles. " +
-            "No devuelvas una respuesta vacía."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ],
-      max_tokens: 700
-    });
-
-    const answer = extractAnswer(result);
-
-    if (!answer) {
-      console.error(
-        "Workers AI devolvió un formato inesperado:",
-        JSON.stringify(result).slice(0, 2000)
-      );
-
-      return json({
-        error: "La IA respondió, pero no encontramos el texto.",
-        receivedKeys: Object.keys(result || {}),
-        responsePreview: JSON.stringify(result).slice(0, 1200)
-      }, 502);
-    }
-
-    return json({
-      success: true,
-      model: MODEL,
-      response: answer
-    });
-
-  } catch (error) {
-    console.error("Error de Workers AI:", error);
-
-    return json({
-      error: "Falló la solicitud a Workers AI.",
-      detail: String(error?.message || error).slice(0, 500)
-    }, 502);
-  }
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Comprobar conexión del Worker y binding
     if (url.pathname === "/api/health") {
       return json({
         ok: true,
@@ -136,19 +61,10 @@ export default {
       });
     }
 
-    // Prueba real de generación de IA
     if (url.pathname === "/api/test") {
-      if (request.method !== "GET") {
-        return json({ error: "Utiliza GET." }, 405);
-      }
-
-      return generate(
-        "Responde únicamente con este texto: AI_OK",
-        env
-      );
+      return generate("Responde únicamente: AI_OK", env);
     }
 
-    // API utilizada por index.html
     if (url.pathname === "/api/ai") {
       if (request.method !== "POST") {
         return json({ error: "Utiliza POST." }, 405);
@@ -159,37 +75,71 @@ export default {
       try {
         body = await request.json();
       } catch {
-        return json({ error: "JSON no válido." }, 400);
+        return json({ error: "Solicitud incorrecta." }, 400);
       }
 
-      const prompt = body?.prompt;
-
-      if (
-        typeof prompt !== "string" ||
-        !prompt.trim()
-      ) {
+      if (!body?.prompt || typeof body.prompt !== "string") {
         return json({ error: "Escribe una solicitud." }, 400);
       }
 
-      if (prompt.length > 4000) {
-        return json({ error: "La solicitud es demasiado larga." }, 400);
+      if (body.prompt.length > 4000) {
+        return json({ error: "Solicitud demasiado larga." }, 400);
       }
 
-      return generate(prompt.trim(), env);
+      return generate(body.prompt.trim(), env);
     }
 
-    // Otras rutas API
     if (url.pathname.startsWith("/api/")) {
-      return json({ error: "Ruta API no encontrada." }, 404);
-    }
-
-    // Mostrar la web
-    if (!env.ASSETS) {
-      return json({
-        error: "Falta la conexión ASSETS."
-      }, 500);
+      return json({ error: "Ruta no encontrada." }, 404);
     }
 
     return env.ASSETS.fetch(request);
   }
 };
+
+async function generate(prompt, env) {
+  if (!env.AI) {
+    return json({ error: "Falta la conexión AI." }, 503);
+  }
+
+  try {
+    const result = await env.AI.run(MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: "Eres un asistente creativo. Responde siempre en español con contenido original y útil."
+        },
+        {
+          role: "user",
+          content: prompt
+        }
+      ],
+      max_tokens: 700
+    });
+
+    const answer = extractText(result);
+
+    console.log("Resultado de Workers AI:", JSON.stringify(result).slice(0, 3000));
+
+    if (!answer) {
+      return json({
+        error: "La IA no devolvió texto reconocible.",
+        receivedKeys: Object.keys(result || {}),
+        responsePreview: JSON.stringify(result).slice(0, 1500)
+      }, 502);
+    }
+
+    return json({
+      success: true,
+      response: answer
+    });
+
+  } catch (error) {
+    console.error("Error AI:", error);
+
+    return json({
+      error: "Error al consultar la inteligencia artificial.",
+      detail: String(error?.message || error)
+    }, 502);
+  }
+}
