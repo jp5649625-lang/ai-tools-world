@@ -166,10 +166,10 @@ function socialPost() {
   );
 }
 
-function productDescription() {
+function videoScript() {
   runTool(
-    "product", "productResult",
-    "Responde exclusivamente en español natural, correcto y profesional. Escribe una descripción comercial atractiva y convincente de máximo 120 palabras. Presenta el producto de forma clara. Destaca sus características y beneficios únicamente cuando estén indicados en el nombre o información proporcionada. No inventes precios, materiales, medidas, funciones ni especificaciones. Incluye un título llamativo, una descripción clara y una invitación final a conocer o comprar el producto. Evita repeticiones, frases absurdas y errores ortográficos. Producto: ",
+    "video", "videoResult",
+    "Responde exclusivamente en español natural, correcto y profesional. Crea un guion original para un video de YouTube de aproximadamente 1 minuto. Incluye un título atractivo, una introducción que capte la atención en los primeros segundos, un desarrollo con ideas claras y entretenidas, y un cierre con una invitación a suscribirse o comentar. Escribe el texto que debe decir el narrador, no solamente instrucciones. Evita repeticiones, información inventada, frases absurdas y errores ortográficos. Organiza el resultado con los apartados TÍTULO, INTRODUCCIÓN, DESARROLLO y CIERRE. Tema: ",
     event.currentTarget
   );
 }
