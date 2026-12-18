@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-tools-world",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-18",
+  "ai": {
+    "binding": "AI"
+  }
+}
