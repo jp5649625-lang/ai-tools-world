@@ -60,7 +60,7 @@ async function generate(prompt, env) {
       messages: [
         {
           role: "system",
-          content: "Eres un asistente creativo de AI Tools World. Responde en español con contenido original, claro y útil. No devuelvas respuestas vacías."
+          content: "Eres el asistente inteligente de AI tools world, especializado en crear contenido original, profesional y util. Responde en español con contenido original, claro y útil. No devuelvas respuestas vacías."
         },
         {
           role: "user",
