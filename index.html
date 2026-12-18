@@ -106,29 +106,27 @@ async function generateWithAI(prompt, resultId, button) {
   const result = document.getElementById(resultId);
   const originalText = button.textContent;
 
-  result.textContent = "Generating with AI... Please wait.";
+  result.textContent = "Generando con IA... Espera un momento.";
   button.disabled = true;
-  button.textContent = "Generating...";
+  button.textContent = "Generando...";
 
   try {
     const response = await fetch("/api/ai", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ prompt: prompt })
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({prompt: prompt})
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "AI request failed.");
+      throw new Error(data.error || "No se pudo generar la respuesta.");
     }
 
     const answer = data.response || data.result;
 
     if (!answer) {
-      throw new Error("The AI returned an empty response.");
+      throw new Error("La IA devolvió una respuesta vacía.");
     }
 
     result.textContent = answer;
@@ -145,67 +143,57 @@ function runTool(inputId, resultId, promptText, button) {
   const value = document.getElementById(inputId).value.trim();
 
   if (!value) {
-    alert("Please enter a topic first.");
+    alert("Por favor, escribe un tema primero.");
     return;
   }
 
-  generateWithAI(
-    promptText + value,
-    resultId,
-    button
-  );
+  generateWithAI(promptText + value, resultId, button);
 }
 
 function businessNames() {
   runTool(
-    "business",
-    "businessResult",
-    "Generate 10 original, creative and memorable business names for this business: ",
+    "business", "businessResult",
+    "Responde en español correcto. Genera 10 nombres originales, fáciles de recordar y adecuados para este negocio. Explica brevemente cada nombre. No uses palabras inventadas difíciles de pronunciar. Negocio: ",
     event.currentTarget
   );
 }
 
 function socialPost() {
   runTool(
-    "topic",
-    "socialResult",
-    "Create an engaging social media post, with a title, short text and relevant hashtags, about: ",
+    "topic", "socialResult",
+    "Responde en español natural y correcto. Crea una publicación breve y atractiva para redes sociales. Incluye título, texto y hasta 5 hashtags relevantes. Tema: ",
     event.currentTarget
   );
 }
 
 function productDescription() {
   runTool(
-    "product",
-    "productResult",
-    "Write an attractive, clear and persuasive product description. Include its benefits and features. Product: ",
+    "product", "productResult",
+    "Responde en español natural y correcto. Escribe una descripción comercial de máximo 150 palabras. Explica características y beneficios sin inventar especificaciones. Termina con una invitación a conocer el producto. Producto: ",
     event.currentTarget
   );
 }
 
 function videoScript() {
   runTool(
-    "video",
-    "videoResult",
-    "Create a YouTube video script with a catchy title, introduction, main sections and conclusion about: ",
+    "video", "videoResult",
+    "Responde en español natural y correcto. Crea un guion original para YouTube de aproximadamente 1 minuto. Incluye título, introducción, desarrollo y cierre. Usa frases claras y evita repeticiones. Tema: ",
     event.currentTarget
   );
 }
 
 function imagePrompt() {
   runTool(
-    "image",
-    "imageResult",
-    "Write a detailed professional image-generation prompt with composition, lighting, colors and visual style for: ",
+    "image", "imageResult",
+    "Responde en español correcto. Crea un prompt profesional para generar una imagen. Describe sujeto, escenario, composición, iluminación, colores y estilo visual. Incluye una versión en inglés al final si resulta útil. Tema: ",
     event.currentTarget
   );
 }
 
 function businessIdeas() {
   runTool(
-    "idea",
-    "ideaResult",
-    "Suggest 5 practical and creative business ideas related to these interests. Explain each briefly: ",
+    "idea", "ideaResult",
+    "Responde en español natural y correcto. Propón 5 ideas de proyectos digitales realistas. Explica cómo funciona cada idea, qué se necesita para comenzar y sus posibles dificultades. No prometas ganancias ni afirmes que no requiere inversión si no es seguro. Intereses: ",
     event.currentTarget
   );
 }
@@ -223,4 +211,3 @@ function filterTools() {
 
 </body>
 </html>
-
