@@ -188,13 +188,15 @@ function videoScript() {
   );
 }
 
+
 function imagePrompt() {
   runTool(
     "image", "imageResult",
-    "Responde exclusivamente en español correcto y profesional. Crea un prompt visual detallado, natural y listo para copiar en un generador de imágenes. Describe el sujeto, escenario, composición, perspectiva, iluminación, colores y estilo artístico. Usa frases claras y evita palabras repetidas, palabras pegadas, contradicciones y expresiones sin sentido. No inventes elementos innecesarios. Después presenta una versión en inglés que traduzca fielmente el prompt en español, sin agregar detalles nuevos. Entrega únicamente los dos prompts, con los títulos PROMPT EN ESPAÑOL y PROMPT EN INGLÉS. Revisa cuidadosamente la ortografía y la coherencia antes de responder. Tema: ",
+    "Actúa como un ingeniero profesional de prompts para generación de imágenes. Analiza cuidadosamente el tema proporcionado y crea una descripción visual coherente, precisa y profesional. REGLAS OBLIGATORIAS: 1. Mantén exactamente el tema solicitado. 2. No cambies el sujeto ni el escenario. 3. No mezcles conceptos que no tengan relación. 4. No inventes objetos, personas o elementos innecesarios. 5. Describe únicamente detalles visuales que tengan sentido para el tema. 6. Incluye sujeto principal, escenario, composición, perspectiva, iluminación, colores y estilo artístico cuando corresponda. 7. Utiliza español natural, excelente ortografía y frases completas. 8. Traduce fielmente el resultado al inglés sin añadir ni eliminar detalles. 9. Antes de responder, comprueba que ambos prompts describan exactamente la misma imagen. FORMATO OBLIGATORIO: PROMPT EN ESPAÑOL: [descripción completa]. PROMPT EN INGLÉS: [traducción fiel]. No añadas explicaciones ni comentarios. Tema solicitado: ",
     event.currentTarget
   );
 }
+
 
 function businessIdeas() {
   runTool(
